@@ -1,0 +1,112 @@
+{
+  "obras": [
+    {
+      "id": 1,
+      "titulo": "Lluvia sobre Valparaíso",
+      "fechaCreacion": "2018-06-12",
+      "descripcion": "Balada acústica que recorre los cerros del puerto en una tarde de invierno.",
+      "vigente": true,
+      "calificacion": 4.5,
+      "reproducciones": 15230
+    },
+    {
+      "id": 2,
+      "titulo": "Cueca del reencuentro",
+      "fechaCreacion": "2015-09-01",
+      "descripcion": "Cueca tradicional sobre dos amigos que vuelven a verse para las Fiestas Patrias.",
+      "vigente": true,
+      "calificacion": 4.8,
+      "reproducciones": 8740
+    },
+    {
+      "id": 3,
+      "titulo": "Desierto en flor",
+      "fechaCreacion": "2021-10-20",
+      "descripcion": "Tema instrumental inspirado en el fenómeno del desierto florido en Atacama.",
+      "vigente": true,
+      "calificacion": 4.2,
+      "reproducciones": 5310
+    },
+    {
+      "id": 4,
+      "titulo": "Micro de las seis",
+      "fechaCreacion": "2012-03-08",
+      "descripcion": "Cumbia urbana sobre el trayecto diario al trabajo en Santiago.",
+      "vigente": false,
+      "calificacion": 3.6,
+      "reproducciones": 22100
+    },
+    {
+      "id": 5,
+      "titulo": "Canción para Chiloé",
+      "fechaCreacion": "2009-11-15",
+      "descripcion": "Vals chilote con guitarra y acordeón dedicado a los palafitos de Castro.",
+      "vigente": true,
+      "calificacion": 4.9,
+      "reproducciones": 31450
+    },
+    {
+      "id": 6,
+      "titulo": "Neón en Bellavista",
+      "fechaCreacion": "2023-02-27",
+      "descripcion": "Pop electrónico sobre una noche en el barrio Bellavista.",
+      "vigente": true,
+      "calificacion": 3.9,
+      "reproducciones": 12800
+    },
+    {
+      "id": 7,
+      "titulo": "El último tren al sur",
+      "fechaCreacion": "2005-07-04",
+      "descripcion": "Folk que recuerda los antiguos viajes en tren hacia Puerto Montt.",
+      "vigente": false,
+      "calificacion": 4.1,
+      "reproducciones": 9620
+    },
+    {
+      "id": 8,
+      "titulo": "Marejada",
+      "fechaCreacion": "2020-05-18",
+      "descripcion": "Rock alternativo con letra sobre los temporales en la costa central.",
+      "vigente": true,
+      "calificacion": 3.4,
+      "reproducciones": 4180
+    },
+    {
+      "id": 9,
+      "titulo": "Tonada de la vendimia",
+      "fechaCreacion": "2011-03-30",
+      "descripcion": "Tonada campesina sobre la cosecha de uvas en el valle de Colchagua.",
+      "vigente": true,
+      "calificacion": 4.6,
+      "reproducciones": 7050
+    },
+    {
+      "id": 10,
+      "titulo": "Cordillera de noche",
+      "fechaCreacion": "2019-08-09",
+      "descripcion": "Pieza para piano y cuerdas que describe la cordillera bajo un cielo estrellado.",
+      "vigente": true,
+      "calificacion": 4.4,
+      "reproducciones": 6390
+    },
+    {
+      "id": 11,
+      "titulo": "Feria del domingo",
+      "fechaCreacion": "2016-12-04",
+      "descripcion": "Ska alegre sobre los gritos y colores de la feria libre del barrio.",
+      "vigente": false,
+      "calificacion": 2.8,
+      "reproducciones": 3520
+    },
+    {
+      "id": 12,
+      "titulo": "Viento patagónico",
+      "fechaCreacion": "2022-01-14",
+      "descripcion": "Canción de autor sobre un viaje en bicicleta por la Carretera Austral.",
+      "vigente": true,
+      "calificacion": 4.7,
+      "reproducciones": 10960
+    }
+  ]
+}
