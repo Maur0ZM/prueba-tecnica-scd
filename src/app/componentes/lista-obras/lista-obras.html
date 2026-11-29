@@ -8,6 +8,7 @@
           <th>Vigente</th>
           <th>Calificación</th>
           <th>Reproducciones</th>
+          <th>Acciones</th>
         </tr>
       </thead>
       <tbody>
@@ -15,9 +16,16 @@
           <tr>
             <td>{{ obra.titulo }}</td>
             <td>{{ obra.fechaCreacion | date: 'dd-MM-yyyy' }}</td>
-            <td>{{ obra.vigente ? 'Si' : 'No' }}</td>
+            <td>{{ obra.vigente ? 'Sí' : 'No' }}</td>
             <td>{{ obra.calificacion }}</td>
             <td>{{ obra.reproducciones }}</td>
+            <td>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm">Ver</button>
+                <button class="btn btn-secondary btn-sm">Editar</button>
+                <button class="btn btn-danger btn-sm">Eliminar</button>
+              </div>
+            </td>
           </tr>
         }
       </tbody>
