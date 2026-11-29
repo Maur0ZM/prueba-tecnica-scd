@@ -1,1 +1,7 @@
-<p>lista-obras works!</p>
+@if (obras$ | async; as obras) {
+  <ul>
+    @for (obra of obras; track obra.id) {
+      <li>{{ obra.titulo }}</li>
+    }
+  </ul>
+}
