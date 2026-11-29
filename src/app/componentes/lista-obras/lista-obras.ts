@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { ObrasServicio } from '../../servicios/obras-servicio';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 
 @Component({
-  imports: [AsyncPipe],
+  imports: [AsyncPipe, DatePipe],
   selector: 'app-lista-obras',
   styleUrl: './lista-obras.scss',
   templateUrl: './lista-obras.html',

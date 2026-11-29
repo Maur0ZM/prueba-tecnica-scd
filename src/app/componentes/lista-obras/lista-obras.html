@@ -1,7 +1,26 @@
-@if (obras$ | async; as obras) {
-  <ul>
-    @for (obra of obras; track obra.id) {
-      <li>{{ obra.titulo }}</li>
-    }
-  </ul>
-}
+<div class="table-responsive">
+  @if (obras$ | async; as obras) {
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Fecha de creación</th>
+          <th>Vigente</th>
+          <th>Calificación</th>
+          <th>Reproducciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (obra of obras; track obra.id) {
+          <tr>
+            <td>{{ obra.titulo }}</td>
+            <td>{{ obra.fechaCreacion | date: 'dd-MM-yyyy' }}</td>
+            <td>{{ obra.vigente ? 'Disponible' : 'No disponible' }}</td>
+            <td>{{ obra.calificacion }}</td>
+            <td>{{ obra.reproducciones }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
