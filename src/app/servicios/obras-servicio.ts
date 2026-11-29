@@ -12,4 +12,19 @@ export class ObrasServicio {
     return this.http.get<Obra[]>(this.urlApi);
   }
 
+  obtener(id: number): Observable<Obra> {
+    return this.http.get<Obra>(`${this.urlApi}/${id}`);
+  }
+
+  crear(obra: Omit<Obra, 'id'>): Observable<Obra> {
+    return this.http.post<Obra>(this.urlApi, obra);
+  }
+
+  actualizar(id: number, obra: Obra): Observable<Obra> {
+    return this.http.put<Obra>(`${this.urlApi}/${id}`, obra);
+  }
+
+  eliminar(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.urlApi}/${id}`);
+  }
 }
