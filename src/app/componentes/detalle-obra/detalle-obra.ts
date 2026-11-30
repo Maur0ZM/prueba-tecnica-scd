@@ -12,13 +12,13 @@ import { DatePipe } from '@angular/common';
 })
 export class DetalleObra {
   private readonly ruta = inject(ActivatedRoute);
-  private readonly obraServicio = inject(ObrasServicio);
+  private readonly obrasServicio = inject(ObrasServicio);
 
   protected readonly obra = signal<Obra | null>(null);
 
   constructor() {
     const id = Number(this.ruta.snapshot.paramMap.get('id'));
-    this.obraServicio.obtener(id).subscribe((obra) => {
+    this.obrasServicio.obtener(id).subscribe((obra) => {
       this.obra.set(obra);
     });
   }

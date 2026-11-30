@@ -80,4 +80,8 @@ En las validaciones, el máximo de 200 caracteres en la descripción lo exige el
 
 ## Uso de IA
 
-<!-- Mauro: escribir aquí -->
+Usé Claude Code como guía de aprendizaje: yo iba escribiendo el código y le preguntaba si estaba bien lo hecho o cómo se podía mejorar. Yo escribí el código y tomé las decisiones correspondientes.
+
+El problema de eliminar una obra y tener que recargar para que la lista se actualizara lo identifiqué, pero no sabía cómo resolverlo. Le pregunté a Claude Code cómo solucionarlo y me explicó que Angular 22 es zoneless, lo que me llevó a la solución con `signal`.
+
+A petición mía, Claude Code pobló el archivo db.json con 12 obras, completó algunos campos del formulario siguiendo el patrón que yo ya había escrito, me dio las tablas de este README y corrigió la ortografía.

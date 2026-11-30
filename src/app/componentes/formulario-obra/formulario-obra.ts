@@ -11,7 +11,7 @@ import { ObrasServicio } from '../../servicios/obras-servicio';
 })
 export class FormularioObra {
   private readonly router = inject(Router);
-  private readonly obraServicio = inject(ObrasServicio);
+  private readonly obrasServicio = inject(ObrasServicio);
   private readonly ruta = inject(ActivatedRoute);
   private id: number | null = null;
 
@@ -19,7 +19,7 @@ export class FormularioObra {
     const idTexto = this.ruta.snapshot.paramMap.get('id');
     if (idTexto) {
       this.id = Number(idTexto);
-      this.obraServicio.obtener(this.id).subscribe((obra) => {
+      this.obrasServicio.obtener(this.id).subscribe((obra) => {
         this.formulario.patchValue(obra);
       });
     }
@@ -58,11 +58,11 @@ export class FormularioObra {
     }
 
     if (this.id !== null) {
-      this.obraServicio.actualizar(this.id, { id: this.id, ...obra }).subscribe(() => {
+      this.obrasServicio.actualizar(this.id, { id: this.id, ...obra }).subscribe(() => {
         this.router.navigate(['/obras']);
       });
     } else {
-      this.obraServicio.crear(obra).subscribe(() => {
+      this.obrasServicio.crear(obra).subscribe(() => {
         this.router.navigate(['/obras']);
       });
     }
