@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ObrasServicio } from '../../servicios/obras-servicio';
-import { AsyncPipe, DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
+import { Obra } from '../../modelos/obra';
 
 @Component({
-  imports: [AsyncPipe, DatePipe],
+  imports: [DatePipe],
   selector: 'app-lista-obras',
   styleUrl: './lista-obras.scss',
   templateUrl: './lista-obras.html',
@@ -11,5 +12,24 @@ import { AsyncPipe, DatePipe } from '@angular/common';
 export class ListaObras {
   private readonly obrasServicio = inject(ObrasServicio);
 
-  protected readonly obras$ = this.obrasServicio.listar();
+  protected readonly obras = signal<Obra[]>([]);
+
+  constructor () {
+    this.cargarObras();
+  }
+
+  private cargarObras(): void {
+    this.obrasServicio.listar().subscribe((obras) => {
+      this.obras.set(obras);
+    });
+  }
+
+  protected eliminarObra(obra: Obra): void {
+    if (!confirm(`¿Eliminar "${obra.titulo}"?`)) {
+      return;
+    }
+    this.obrasServicio.eliminar(obra.id).subscribe(() => {
+      this.cargarObras();
+    });
+  }
 }
