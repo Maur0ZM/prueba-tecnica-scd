@@ -28,7 +28,7 @@ export class FormularioObra {
   protected readonly formulario = new FormGroup({
     titulo: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.maxLength(80)],
+      validators: [Validators.required, Validators.maxLength(60)],
     }),
     fechaCreacion: new FormControl('', {
       nonNullable: true,

@@ -66,11 +66,17 @@ export interface Obra {
 | `reproducciones` | Entero             | Obligatorio, solo dígitos (`Validators.pattern`)               |
 | `calificacion`   | Decimal            | Obligatoria, entre 1 y 5, con paso de 0.1                      |
 | `vigente`        | Booleano           | Checkbox; en la lista se muestra como Sí/No                    |
-| `titulo`         | Texto              | Obligatorio, máx. 80 caracteres                                |
+| `titulo`         | Texto              | Obligatorio, máx. 60 caracteres                                |
 
 ## Decisiones técnicas
 
-<!-- Mauro: escribir aquí -->
+Se decidió usar la versión 0.17.4 de json-server, porque las versiones más modernas no tienen ids autoincrementales (requisito del enunciado): las versiones más recientes entregan un string aleatorio.
+
+`@Injectable({ providedIn: 'root' })` en vez de `@Service()`, netamente por los requisitos del enunciado, que pide un servicio inyectable que esté disponible en toda la app.
+
+`signal` para obras: Angular 22 es zoneless y no detecta los cambios en las propiedades normales, por lo que cuando se eliminaba una obra se tenía que recargar la página para ver los cambios. Un `signal` avisa a Angular cuando su valor cambia (`.set`), entonces Angular vuelve a dibujar la tabla.
+
+En las validaciones, el máximo de 200 caracteres en la descripción lo exige el enunciado. El rango de 1 a 5 en la calificación (decimal) y reproducciones como entero son decisiones propias para que los datos tengan sentido. El límite del título fue netamente para que no se puedan escribir títulos extensos con más de 60 caracteres.
 
 ## Uso de IA
 
