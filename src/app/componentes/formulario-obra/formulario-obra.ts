@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ObrasServicio } from '../../servicios/obras-servicio';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-formulario-obra',
   styleUrl: './formulario-obra.scss',
   templateUrl: './formulario-obra.html',
@@ -12,6 +12,18 @@ import { ObrasServicio } from '../../servicios/obras-servicio';
 export class FormularioObra {
   private readonly router = inject(Router);
   private readonly obraServicio = inject(ObrasServicio);
+  private readonly ruta = inject(ActivatedRoute);
+  private id: number | null = null;
+
+  constructor() {
+    const idTexto = this.ruta.snapshot.paramMap.get('id');
+    if (idTexto) {
+      this.id = Number(idTexto);
+      this.obraServicio.obtener(this.id).subscribe((obra) => {
+        this.formulario.patchValue(obra);
+      });
+    }
+  }
 
   protected readonly formulario = new FormGroup({
     titulo: new FormControl('', {
@@ -41,11 +53,18 @@ export class FormularioObra {
 
   protected guardar(): void {
     const obra = this.formulario.getRawValue();
-    if (!confirm(`¿Desea crear "${obra.titulo}"?`)) {
+    if (!confirm(`¿Desea guardar "${obra.titulo}"?`)) {
       return;
     }
-    this.obraServicio.crear(obra).subscribe(() => {
-      this.router.navigate(['/obras']);
-    });
+
+    if (this.id !== null) {
+      this.obraServicio.actualizar(this.id, { id: this.id, ...obra }).subscribe(() => {
+        this.router.navigate(['/obras']);
+      });
+    } else {
+      this.obraServicio.crear(obra).subscribe(() => {
+        this.router.navigate(['/obras']);
+      });
+    }
   }
 }

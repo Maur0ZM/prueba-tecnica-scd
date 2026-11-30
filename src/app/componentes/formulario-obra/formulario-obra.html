@@ -73,5 +73,8 @@
     <label for="vigente" class="form-check-label">Vigente</label>
   </div>
 
-  <button type="submit" class="btn btn-primary" [disabled]="formulario.invalid">Guardar</button>
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary" [disabled]="formulario.invalid">Guardar</button>
+    <button class="btn btn-secondary" routerLink="/obras" type="button">Volver</button>
+  </div>
 </form>

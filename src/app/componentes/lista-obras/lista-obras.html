@@ -1,3 +1,4 @@
+<button type="button" class="btn btn-primary mb-3" routerLink="/obras/nueva">Nueva obra</button>
 <div class="table-responsive">
   <table class="table table-striped table-hover">
     <thead>
@@ -27,7 +28,13 @@
               >
                 Ver
               </button>
-              <button class="btn btn-secondary btn-sm" type="button">Editar</button>
+              <button
+                class="btn btn-secondary btn-sm"
+                type="button"
+                [routerLink]="['/obras', obra.id, 'editar']"
+              >
+                Editar
+              </button>
               <button class="btn btn-danger btn-sm" (click)="eliminarObra(obra)" type="button">
                 Eliminar
               </button>
