@@ -1,0 +1,40 @@
+import { Component } from '@angular/core';
+import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+
+@Component({
+  imports: [ReactiveFormsModule],
+  selector: 'app-formulario-obra',
+  styleUrl: './formulario-obra.scss',
+  templateUrl: './formulario-obra.html',
+})
+export class FormularioObra {
+  protected readonly formulario = new FormGroup({
+    titulo: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.maxLength(80)],
+    }),
+    fechaCreacion: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+    descripcion: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.maxLength(200)],
+    }),
+    vigente: new FormControl(false, {
+      nonNullable: true,
+    }),
+    calificacion: new FormControl(0, {
+      nonNullable: true,
+      validators: [Validators.required, Validators.min(1), Validators.max(5)],
+    }),
+    reproducciones: new FormControl(0, {
+      nonNullable: true,
+      validators: [Validators.required, Validators.pattern('^[0-9]+$')],
+    }),
+  });
+
+  protected guardar(): void {
+    console.log(this.formulario.getRawValue());
+  }
+}
