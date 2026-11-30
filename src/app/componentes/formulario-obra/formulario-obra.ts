@@ -13,7 +13,7 @@ export class FormularioObra {
   private readonly router = inject(Router);
   private readonly obrasServicio = inject(ObrasServicio);
   private readonly ruta = inject(ActivatedRoute);
-  private id: number | null = null;
+  protected id: number | null = null;
 
   constructor() {
     const idTexto = this.ruta.snapshot.paramMap.get('id');

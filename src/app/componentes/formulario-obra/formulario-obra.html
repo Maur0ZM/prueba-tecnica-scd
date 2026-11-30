@@ -1,3 +1,4 @@
+<h1 class="mb-3">{{ id != null ? 'Actualizar obra' : 'Crear obra' }}</h1>
 <form [formGroup]="formulario" (ngSubmit)="guardar()">
   <div class="mb-3">
     <label for="titulo" class="form-label">Título</label>
