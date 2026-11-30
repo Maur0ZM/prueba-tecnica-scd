@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { ObrasServicio } from '../../servicios/obras-servicio';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -8,6 +10,9 @@ import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angula
   templateUrl: './formulario-obra.html',
 })
 export class FormularioObra {
+  private readonly router = inject(Router);
+  private readonly obraServicio = inject(ObrasServicio);
+
   protected readonly formulario = new FormGroup({
     titulo: new FormControl('', {
       nonNullable: true,
@@ -35,6 +40,12 @@ export class FormularioObra {
   });
 
   protected guardar(): void {
-    console.log(this.formulario.getRawValue());
+    const obra = this.formulario.getRawValue();
+    if (!confirm(`¿Desea crear "${obra.titulo}"?`)) {
+      return;
+    }
+    this.obraServicio.crear(obra).subscribe(() => {
+      this.router.navigate(['/obras']);
+    });
   }
 }
