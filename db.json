@@ -64,6 +64,15 @@
       "reproducciones": 9620
     },
     {
+      "id": 8,
+      "titulo": "Marejada",
+      "fechaCreacion": "2020-05-18",
+      "descripcion": "Rock alternativo con letra sobre los temporales en la costa central.",
+      "vigente": true,
+      "calificacion": 3.4,
+      "reproducciones": 4180
+    },
+    {
       "id": 9,
       "titulo": "Tonada de la vendimia",
       "fechaCreacion": "2011-03-30",
