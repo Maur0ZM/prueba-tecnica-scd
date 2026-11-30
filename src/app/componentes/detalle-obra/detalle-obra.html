@@ -1,0 +1,15 @@
+@if (obra(); as o) {
+  <div class="card">
+    <div class="card-body">
+      <h2 class="card-title">{{ o.titulo }}</h2>
+      <p class="card-text"><strong>Descripción: </strong>{{ o.descripcion }}</p>
+      <p class="card-text"><strong>Fecha de creación: </strong>{{ o.fechaCreacion | date: 'dd-MM-yyyy' }}</p>
+      <p class="card-text"><strong>Calificación: </strong>{{ o.calificacion }}</p>
+      <p class="card-text"><strong>Vigente: </strong>{{ o.vigente ? 'Sí' : 'No' }}</p>
+      <p class="card-text"><strong>Reproducciones: </strong>{{ o.reproducciones }}</p>
+    </div>
+  </div>
+  <button class="btn btn-secondary mt-3" routerLink="/obras" type="button">Volver</button>
+} @else {
+  <p>Cargando...</p>
+}

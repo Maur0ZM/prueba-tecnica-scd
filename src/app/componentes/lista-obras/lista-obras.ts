@@ -2,9 +2,10 @@ import { Component, inject, signal } from '@angular/core';
 import { ObrasServicio } from '../../servicios/obras-servicio';
 import { DatePipe } from '@angular/common';
 import { Obra } from '../../modelos/obra';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   selector: 'app-lista-obras',
   styleUrl: './lista-obras.scss',
   templateUrl: './lista-obras.html',
